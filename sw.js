@@ -1,6 +1,6 @@
 /* First Warning service worker — offline app shell.
    Bump CACHE when shipping a new version so old caches are dropped. */
-const CACHE = 'first-warning-v2-3';
+const CACHE = 'first-warning-v2-4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {

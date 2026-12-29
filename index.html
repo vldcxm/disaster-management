@@ -81,8 +81,8 @@ header .sos{background:#c8141e;color:#fff}
 .ps{display:none}@media(max-width:900px){.pl{display:none}.ps{display:inline}header .sos{margin-left:auto}nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom));z-index:6}nav a{flex:1;text-align:center;padding:12px 0;font-size:13px}body{padding-bottom:58px}}
 </style>
 <header><b><i></i>First Warning</b>
-<nav aria-label="Sections"><a href="#monitor">Monitor</a><a href="#guide">Guide</a><a href="#prepare">Prepare</a><a href="#drill">Drill</a><a href="#respond">Respond</a><a href="#game">Game</a><a href="https://prezi.com/page/nbktY8qCizvEcNRE79n4x8/first-warning-and-disaster-management?referral_token=TxrAvnlnB3FN" target="_blank" rel="noopener"><span class="pl">Presentation</span><span class="ps">Present</span></a></nav>
-<button id="tourbtn" type="button" aria-label="Start demo tour">▶ Demo</button><button class="sos" id="sos" data-a="sos">Emergency</button></header>
+<nav aria-label="Sections"><a href="#monitor">Monitor</a><a href="#guide">Guide</a><a href="#prepare">Prepare</a><a href="#drill">Drill</a><a href="#respond">Respond</a><a href="#game">Game</a></nav>
+<a class="presbtn" href="https://prezi.com/page/nbktY8qCizvEcNRE79n4x8/first-warning-and-disaster-management?referral_token=TxrAvnlnB3FN" target="_blank" rel="noopener"><span class="pl">Presentation</span><span class="ps">Present</span></a><button id="tourbtn" type="button" aria-label="Start demo tour">▶ Demo</button><button class="sos" id="sos" data-a="sos">Emergency</button></header>
 <main>
 
 <section id="v-monitor">
@@ -519,6 +519,8 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):
 
 <style>
 #tourbtn{background:var(--soft);color:var(--ink)}
+.presbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.presbtn{margin-left:auto;padding-inline:10px;font-size:14px}#tourbtn{padding-inline:10px;font-size:14px}header .sos{margin-left:0;padding-inline:10px;font-size:14px}}
 #tour{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:20;width:min(680px,calc(100vw - 24px));background:#14191f;color:#f4f4f2;border:2px solid #c8ff3d;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px #0008}
 #tour[hidden]{display:none}
 #tour .tstep{font-size:12px;letter-spacing:2px;color:#c8ff3d;font-weight:800}
