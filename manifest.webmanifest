@@ -1,0 +1,31 @@
+{
+  "background_color": "#14191f",
+  "description": "Interactive disaster management and early warning simulation. Works offline once loaded.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "en",
+  "name": "First Warning",
+  "scope": ".",
+  "short_name": "First Warning",
+  "start_url": ".",
+  "theme_color": "#14191f"
+}
