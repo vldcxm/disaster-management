@@ -74,10 +74,12 @@ button:active{transform:scale(.97)}
 </head><body>
 
 <style>
-header{display:flex;align-items:center;gap:8px 24px;padding:8px max(5vw,16px);background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px max(5vw,16px);background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 header b{font-size:20px;font-weight:900;white-space:nowrap;display:flex;gap:9px;align-items:center}header b i{width:16px;height:16px;border-radius:50%;background:var(--lv);border:2px solid var(--ink)}
 nav{display:flex;gap:2px;margin-left:auto}nav a{padding:10px 13px;min-height:44px;border-radius:8px;color:inherit;text-decoration:none;font-weight:600}nav a[aria-current]{background:var(--soft);font-weight:900}
-header .sos{background:#c8141e;color:#fff}
+header .sos{background:#c8141e;color:#fff;flex:none}
+.presbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;background:#14191f;color:#c8ff3d;font-weight:800;text-decoration:none;white-space:nowrap;flex:none}
+#tourbtn{flex:none}
 .ps{display:none}@media(max-width:900px){.pl{display:none}.ps{display:inline}header .sos{margin-left:auto}nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom));z-index:6}nav a{flex:1;text-align:center;padding:12px 0;font-size:13px}body{padding-bottom:58px}}
 </style>
 <header><b><i></i>First Warning</b>
@@ -511,7 +513,8 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):
   if('serviceWorker' in navigator &&
      (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
+      navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){});
+      var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!reloaded){reloaded=true;location.reload()}});
     });
   }
 })();
@@ -519,7 +522,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):
 
 <style>
 #tourbtn{background:var(--soft);color:var(--ink)}
-.presbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
 @media(max-width:900px){.presbtn{margin-left:auto;padding-inline:10px;font-size:14px}#tourbtn{padding-inline:10px;font-size:14px}header .sos{margin-left:0;padding-inline:10px;font-size:14px}}
 #tour{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:20;width:min(680px,calc(100vw - 24px));background:#14191f;color:#f4f4f2;border:2px solid #c8ff3d;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px #0008}
 #tour[hidden]{display:none}

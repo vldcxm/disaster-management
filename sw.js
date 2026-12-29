@@ -1,6 +1,6 @@
 /* First Warning service worker — offline app shell.
    Bump CACHE when shipping a new version so old caches are dropped. */
-const CACHE = 'first-warning-v2-4';
+const CACHE = 'first-warning-v2-5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
   // Page navigations: network first, fall back to the cached shell offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, {cache:'no-cache'})
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put('index.html', copy));
